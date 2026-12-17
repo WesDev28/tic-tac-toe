@@ -4,68 +4,78 @@
 // an IIFE (module pattern) so it cannot be reused to create additional instances
 
 
-const board = (function GameBoard() {
-    const rows = 3;
-    const columns = 3;
-    const board = [];
+    const gameBoard = (function GameBoard() {
+        const rows = 3;
+        const columns = 3;
+        const board = [];
 
-    for (let i=0; i<rows; i++){
-        board[i] = [];
-        for (let j=0; j<columns; j++){
-            board[i].push(Cell())
+        for (let i=0; i<rows; i++){
+            board[i] = [];
+            for (let j=0; j<columns; j++){
+                board[i].push(Cell())
+            }
         }
+
+
+        const getBoard = () => board;
+
+        const placeMark = (row,column,mark) => {
+            board[row][column].addToken(mark);
+        }
+
+        return {getBoard,placeMark};
+
+    })();
+
+
+
+    function Cell(){
+        let value = 0;
+
+        const addToken = (player) => {
+            value = player
+        };
+
+        const getValue = () => value;
+
+        return {addToken,getValue};
+
     }
 
 
-    getBoard = () => board;
+    function createUser(name, mark) {
+        let wins = 0;
 
-    placeMark = (row,column,mark) => {
-        getBoard[row][column] = player1.mark;
+        const checkScore = () => wins;
+        const addScore = () => {wins++;};
+
+        return {name, mark, checkScore, addScore};    
     }
 
-    return {getBoard,placeMark};
+    function playRound() {
+        console.log(gameBoard.getBoard());
 
-})();
-
-
-
-function Cell(){
-    let value = 0;
-
-    const addToken = (player) => {
-        value = player
-    };
-
-    const getValue = () => value;
-
-    return {addToken,getValue};
-
-}
-
-
-function createUser(name, mark) {
-    let wins = 0;
-
-    const checkScore = () => wins;
-    const addScore = () => {wins++;};
-
-    return {name, mark, checkScore, addScore};    
-}
-
-function playRound() {
-    console.log(board.getBoard());
-
-    const players = [createUser("player1","X"), createUser("player2","O")];
+        const players = [createUser("player1","X"), createUser("player2","O")];
         
-    
-    // const firstMove =  () => {
-    //     const mark = players.
-    // }
+        let currentPlayer = players[0]
 
-    return {players}
-}
+        const switchPlayerTurn = () => {
+            currentPlayer = currentPlayer === players[0] ? players[1] : players[0];
+        };
 
-
+        const getActivePlayer = () => currentPlayers;
 
 
-playRound();
+
+        const playRound = () => {
+            board.dropToken(column,getActivePlayer().mark)
+        }
+
+
+        return {players}
+    }
+
+
+
+
+    playRound();
