@@ -78,10 +78,10 @@
             console.log(`${getActivePlayer().name} turn`)
         }
 
-        const playRound = () => {
+        const playRound = (row, column) => {
             gameBoard.placeMark(row, column, getActivePlayer().mark)
             switchPlayerTurn();
-            printNewRoad();
+            logNewRound();
         }
 
         logNewRound();
@@ -91,4 +91,4 @@
 
 
 
-    GameController();
+    const game = GameController();
