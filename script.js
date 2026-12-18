@@ -24,10 +24,14 @@
         };
 
         const printBoard = () => {
-            const boardWithCellValues = board.map
+            const boardWithCellValues = board.map((row) => 
+                row.map((cell) => cell.getValue())
+            );
+
+            console.log(boardWithCellValues);
         }
 
-        return {getBoard,placeMark};
+        return {getBoard,placeMark,printBoard};
 
     })();
 
@@ -56,8 +60,7 @@
         return {name, mark, checkScore, addScore};    
     }
 
-    function playRound() {
-        console.log(gameBoard.getBoard());
+    function GameController() {
 
         const players = [createUser("player1","X"), createUser("player2","O")];
         
@@ -67,22 +70,25 @@
             currentPlayer = currentPlayer === players[0] ? players[1] : players[0];
         };
 
-        const getActivePlayer = () => currentPlayers;
+        const getActivePlayer = () => currentPlayer;
 
 
         const logNewRound = () => {
-
+            gameBoard.printBoard();
+            console.log(`${getActivePlayer().name} turn`)
         }
 
         const playRound = () => {
-            board.placeMark(column,getActivePlayer().mark)
+            gameBoard.placeMark(row, column, getActivePlayer().mark)
+            switchPlayerTurn();
+            printNewRoad();
         }
 
-
-        return {players}
+        logNewRound();
+        return {playRound, getActivePlayer}
     }
 
 
 
 
-    playRound();
+    GameController();
