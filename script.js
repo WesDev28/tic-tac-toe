@@ -21,6 +21,10 @@
 
         const placeMark = (row,column,mark) => {
             board[row][column].addToken(mark);
+        };
+
+        const printBoard = () => {
+            const boardWithCellValues = board.map
         }
 
         return {getBoard,placeMark};
@@ -66,9 +70,12 @@
         const getActivePlayer = () => currentPlayers;
 
 
+        const logNewRound = () => {
+
+        }
 
         const playRound = () => {
-            board.dropToken(column,getActivePlayer().mark)
+            board.placeMark(column,getActivePlayer().mark)
         }
 
 
