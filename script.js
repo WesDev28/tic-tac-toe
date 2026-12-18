@@ -20,7 +20,11 @@
         const getBoard = () => board;
 
         const placeMark = (row,column,mark) => {
+            if (board[row][column].isEmpty()) return false;  
+            
             board[row][column].addToken(mark);
+            return true;
+
         };
 
         const printBoard = () => {
@@ -45,8 +49,10 @@
         };
 
         const getValue = () => value;
+        const isEmpty = () => value !== 0;
 
-        return {addToken,getValue};
+  
+        return {addToken,getValue,isEmpty};
 
     }
 
@@ -79,7 +85,14 @@
         }
 
         const playRound = (row, column) => {
-            gameBoard.placeMark(row, column, getActivePlayer().mark)
+            const round = gameBoard.placeMark(row, column, getActivePlayer().mark)
+
+            if (!round) {
+                console.log("This square is already taken.")
+                logNewRound();
+                return;
+            }
+
             switchPlayerTurn();
             logNewRound();
         }
