@@ -14,7 +14,7 @@ const gameBoard = (function GameBoard() {
     const getBoard = () => board;
 
     const placeMark = (row,column,mark) => {
-        if (board[row][column].isEmpty()) return false;  
+        if (!board[row][column].isEmpty()) return false;  
         
         board[row][column].addToken(mark);
         return true;
@@ -43,7 +43,7 @@ function Cell(){
     };
 
     const getValue = () => value;
-    const isEmpty = () => value !== 0;
+    const isEmpty = () => value === 0;
 
 
     return {addToken,getValue,isEmpty};
@@ -78,18 +78,31 @@ function GameController() {
         console.log(`${getActivePlayer().name} turn`)
     }
 
-    const playRound = (row, column) => {
-        const round = gameBoard.placeMark(row, column, getActivePlayer().mark)
+    let gameOver = false;
 
-        if (!round) {
+    const playRound = (row, column) => {
+        if (gameOver === true) return;
+
+        const placed = gameBoard.placeMark(row, column, getActivePlayer().mark)
+
+ 
+        if (placed === false) {
             console.log("This square is already taken.")
             logNewRound();
             return;
         }
 
         if (checkWinner()) {
+            gameOver = true;
             gameBoard.printBoard();
             console.log(`${getActivePlayer().name} wins`);
+            return;
+        }
+
+        if (checkDraw()) {
+            gameOver = true;
+            gameBoard.printBoard();
+            console.log("Game is a draw");
             return;
         }
 
@@ -117,8 +130,14 @@ function GameController() {
         ]
 
         return wins.some(([a,b,c]) => a !== 0 && a === b && a === c);
-
     }
+
+    const checkDraw = () => {
+       return gameBoard.getBoard().every((row) => 
+            row.every((cell) => !cell.isEmpty())
+        );
+    }   
+    
 
     logNewRound();
     return {playRound, getActivePlayer}
@@ -128,3 +147,18 @@ function GameController() {
 
 
 const game = GameController();
+game.playRound(0, 0); // X
+game.playRound(0, 1); // O
+game.playRound(0, 2); // X
+game.playRound(1, 1); // O
+game.playRound(1, 0); // X
+game.playRound(1, 2); // O
+game.playRound(2, 1); // X
+game.playRound(2, 0); // O
+game.playRound(2, 2); // X
+
+// game.playRound(0, 0); // X
+// game.playRound(1, 0); // O
+// game.playRound(0, 1); // X
+// game.playRound(1, 1); // O
+// game.playRound(0, 2); // X, completes the top row
