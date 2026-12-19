@@ -62,7 +62,7 @@ function createUser(name, mark) {
 
 function GameController() {
 
-    const players = [createUser("player1","X"), createUser("player2","O")];
+    const players = [createUser("Player 1","X"), createUser("Player 2","O")];
     
     let currentPlayer = players[0]
 
@@ -138,27 +138,44 @@ function GameController() {
         );
     }   
     
-
     logNewRound();
     return {playRound, getActivePlayer}
 }
 
+function ScreenController() {
+    const game = GameController();
+    const displayBoardDiv = document.querySelector(".board")
+    const displayTurnDiv = document.querySelector(".turn")
+
+    const updateScreen = () => {
+        const board = gameBoard.getBoard();
+        const activePlayer = GameController().getActivePlayer().name;
+
+        displayTurnDiv.textContent = `${activePlayer}'s Move`
+        
+        
+        board.forEach((row) => {
+            row.forEach((cell, index) => {
+                displayBoardDiv.append(cell.getValue())
+            })
+        })
 
 
+    }
 
-const game = GameController();
-game.playRound(0, 0); // X
-game.playRound(0, 1); // O
-game.playRound(0, 2); // X
-game.playRound(1, 1); // O
-game.playRound(1, 0); // X
-game.playRound(1, 2); // O
-game.playRound(2, 1); // X
-game.playRound(2, 0); // O
-game.playRound(2, 2); // X
+    updateScreen();
 
-// game.playRound(0, 0); // X
-// game.playRound(1, 0); // O
-// game.playRound(0, 1); // X
-// game.playRound(1, 1); // O
-// game.playRound(0, 2); // X, completes the top row
+    game.playRound(0, 0); // X
+    game.playRound(0, 1); // O
+    game.playRound(0, 2); // X
+    game.playRound(1, 1); // O
+    game.playRound(1, 0); // X
+    game.playRound(1, 2); // O
+    game.playRound(2, 1); // X
+    game.playRound(2, 0); // O
+    game.playRound(2, 2); // X
+
+}
+
+ScreenController();
+
