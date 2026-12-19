@@ -148,32 +148,39 @@ function ScreenController() {
     const displayTurnDiv = document.querySelector(".turn")
 
     const updateScreen = () => {
+        displayBoardDiv.replaceChildren();
         const board = gameBoard.getBoard();
         const activePlayer = GameController().getActivePlayer().name;
 
         displayTurnDiv.textContent = `${activePlayer}'s Move`
         
         
-        board.forEach((row) => {
+        board.forEach((row,rowNum) => {
+            const newLine = document.createElement("div")
             row.forEach((cell, index) => {
-                displayBoardDiv.append(cell.getValue())
+                const cellButton = document.createElement("button");
+                cellButton.classList.add("cellButton")
+                cellButton.textContent = cell.getValue();
+                cellButton.dataset.column = index;
+                cellButton.dataset.row = rowNum;
+                newLine.append(cellButton);
             })
+            displayBoardDiv.append(newLine)
         })
-
-
     }
 
-    updateScreen();
+    const handleClick = (e) => {
+        const selectedColumn = e.target.dataset.column;
+        const selectedRow = e.target.dataset.row;
 
-    game.playRound(0, 0); // X
-    game.playRound(0, 1); // O
-    game.playRound(0, 2); // X
-    game.playRound(1, 1); // O
-    game.playRound(1, 0); // X
-    game.playRound(1, 2); // O
-    game.playRound(2, 1); // X
-    game.playRound(2, 0); // O
-    game.playRound(2, 2); // X
+        
+
+        game.playRound(selectedRow,selectedColumn);
+        updateScreen();
+    }
+    
+    updateScreen();
+    displayBoardDiv.addEventListener("click", handleClick)
 
 }
 
